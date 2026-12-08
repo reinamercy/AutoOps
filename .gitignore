@@ -1,0 +1,47 @@
+# Dependencies and generated frontend files
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+artifacts/
+
+# Python and native build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.swiftpm/
+.build/
+
+# Runtime state, local configuration and secrets
+.state/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+.DS_Store
+
+# Local editor, agent and history directories
+.idea/
+.vscode/
+.claude/
+.codex/
+.agents/
+AGENTS.md
+CLAUDE.md
+_archive/

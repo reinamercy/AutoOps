@@ -1,0 +1,118 @@
+.nx-app {
+  --nx-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --nx-display: var(--nx-font);
+  --nx-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --nx-body-size: 13px;
+  --nx-label-size: 11px;
+  --nx-radius: 10px;
+  --nx-control-radius: 7px;
+  --nx-space: 16px;
+  --nx-fast: 145ms;
+  --nx-motion: 220ms;
+  --nx-ease: cubic-bezier(.22,.68,.24,1);
+  --nx-header-height: 62px;
+  --nx-sidebar-width: 224px;
+  --nx-bg: #0e131a;
+  --nx-sidebar: #121821;
+  --nx-panel: #161d26;
+  --nx-surface: #1d2631;
+  --nx-input: #101720;
+  --nx-hover: #263340;
+  --nx-line: #303c4a;
+  --nx-faint: #25313d;
+  --nx-strong-line: #4b6072;
+  --nx-white: #f2f5f8;
+  --nx-text: #dae3eb;
+  --nx-muted: #a1b0bd;
+  --nx-quiet: #bdcad5;
+  --nx-cyan: #8ad6df;
+  --nx-green: #88d9b5;
+  --nx-red: #f5a29f;
+  --nx-amber: #e8bd7b;
+  --nx-violet: #baaff2;
+  --nx-primary: #8ad6df;
+  --nx-secondary: #8ad6df;
+  --nx-primary-text: #10232a;
+  --nx-primary-hover: #b0e6eb;
+  --nx-neutral-bg: #242e3b;
+  --nx-info-bg: #1d353d;
+  --nx-good-bg: #1d352e;
+  --nx-alert-bg: #3b3022;
+  --nx-danger-bg: #402b30;
+  --nx-info-line: #3d636b;
+  --nx-good-line: #43685c;
+  --nx-alert-line: #6a553a;
+  --nx-danger-line: #765055;
+  --nx-grid: #324150;
+  --nx-graph: #111a23;
+  --nx-node: #202d38;
+  --nx-edge: #618b91;
+  --nx-code-key: #a9d7e8;
+  --nx-code-value: #b2d5a1;
+  --nx-shadow: 0 2px 5px rgb(0 0 0 / .13);
+  --nx-overlay-shadow: 0 20px 64px rgb(0 0 0 / .42);
+  --nx-scrim: rgb(5 9 13 / .68);
+  color-scheme: dark;
+}
+.nx-app[data-nexus-theme="light"] {
+  --nx-display: "Georgia", "Times New Roman", serif;
+  --nx-bg: #faf7f0;
+  --nx-sidebar: #f2ede3;
+  --nx-panel: #fffcf7;
+  --nx-surface: #f7f1e7;
+  --nx-input: #fffdf8;
+  --nx-hover: #eee5d8;
+  --nx-line: #e4d9c9;
+  --nx-faint: #ece3d6;
+  --nx-strong-line: #ad947d;
+  --nx-white: #38251c;
+  --nx-text: #493429;
+  --nx-muted: #715b4c;
+  --nx-quiet: #79543d;
+  --nx-cyan: #42636d;
+  --nx-green: #4f6840;
+  --nx-red: #a34434;
+  --nx-amber: #86571d;
+  --nx-violet: #6c557b;
+  --nx-primary: #79543d;
+  --nx-secondary: #b58b60;
+  --nx-primary-text: #fffaf3;
+  --nx-primary-hover: #613f2c;
+  --nx-neutral-bg: #efe7da;
+  --nx-info-bg: #e6eeeb;
+  --nx-good-bg: #e9eddf;
+  --nx-alert-bg: #f6ead2;
+  --nx-danger-bg: #f6e7e0;
+  --nx-info-line: #adc2bd;
+  --nx-good-line: #becbb3;
+  --nx-alert-line: #d9bd91;
+  --nx-danger-line: #ddaea2;
+  --nx-grid: #e6dccd;
+  --nx-graph: #f9f3e9;
+  --nx-node: #fffbf4;
+  --nx-edge: #8a7766;
+  --nx-code-key: #42636d;
+  --nx-code-value: #4f6840;
+  --nx-shadow: 0 2px 5px rgb(72 48 29 / .06);
+  --nx-overlay-shadow: 0 20px 64px rgb(72 48 29 / .24);
+  --nx-scrim: rgb(51 37 27 / .46);
+  color-scheme: light;
+}
+/* The route emits the saved preference into the head before the client mounts. */
+html:has(meta[name="nexus-startup-theme"]:is([content="dark"],[content="system"])):not(:has(.nx-app)),
+html:has(meta[name="nexus-startup-theme"]:is([content="dark"],[content="system"])):not(:has(.nx-app)) body {
+  background: #0e131a;
+  color-scheme: dark;
+}
+html:has(meta[name="nexus-startup-theme"][content="light"]):not(:has(.nx-app)),
+html:has(meta[name="nexus-startup-theme"][content="light"]):not(:has(.nx-app)) body {
+  background: #faf7f0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  html:has(meta[name="nexus-startup-theme"][content="system"]):not(:has(.nx-app)),
+  html:has(meta[name="nexus-startup-theme"][content="system"]):not(:has(.nx-app)) body {
+    background: #faf7f0;
+    color-scheme: light;
+  }
+}
