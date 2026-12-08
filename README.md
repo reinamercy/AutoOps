@@ -12,6 +12,27 @@ OpsForge checks each proposed action against a closed catalogue, fresh evidence,
 
 **Local website:** [http://127.0.0.1:3001/nexus](http://127.0.0.1:3001/nexus) · **API health:** [http://127.0.0.1:8747/health](http://127.0.0.1:8747/health)
 
+## Quick Start
+
+On macOS or Linux, install Git, Python **3.10+**, and Node.js **22+** with npm, then run:
+
+```sh
+git clone https://github.com/reinamercy/AutoOps.git
+cd AutoOps
+npm --prefix autoops_ai/dashboard ci
+./autoops_ai/nexus.sh
+```
+
+Open **[http://127.0.0.1:3001/nexus](http://127.0.0.1:3001/nexus)**. The default lab runs offline after installation. See [Windows PowerShell](#windows-powershell) for Windows setup.
+
+## Screenshots
+
+| Mission Control · Ivory & Espresso | Mission Control · Nexus Dark |
+| --- | --- |
+| ![Ivory and Espresso Mission Control with service topology and live telemetry](docs/assets/mission-control-ivory.webp) | ![Nexus Dark Mission Control with service topology and live telemetry](docs/assets/mission-control-dark.webp) |
+
+![Parallel Recovery Laboratory comparing four branches after a compound database fault](docs/assets/parallel-recovery.webp)
+
 ## Features
 
 | Workspace | What you can do |
@@ -74,16 +95,9 @@ The optional LLM proposes a plan. The runtime handles probing, compilation, exec
 - The one-command launcher uses Bash on macOS and Linux. Windows uses two PowerShell terminals.
 - The base lab requires no virtual environment, pip packages, Docker, Kubernetes, PostgreSQL, Redis, API keys or model downloads. npm needs registry access or a populated cache at installation time. The default lab can run offline after installation.
 
-## Installation
+## Launch options
 
-```sh
-git clone https://github.com/reinamercy/AutoOps.git
-cd AutoOps
-git switch nexus-release
-npm --prefix autoops_ai/dashboard ci
-```
-
-The branch contains the standalone Nexus release. A journal is created automatically on first start, and the fixtures initialize in temporary directories. Nothing needs to be seeded manually.
+A journal is created automatically on first start, and the fixtures initialize in temporary directories.
 
 ### macOS and Linux
 
@@ -109,7 +123,15 @@ npm --prefix autoops_ai/dashboard run dev -- --hostname 127.0.0.1
 
 ### Windows PowerShell
 
-Run the installation commands above. If PowerShell blocks the npm script shim, use `npm.cmd` in place of `npm`. Open two PowerShell terminals at the repository root:
+Run the following setup in PowerShell:
+
+```powershell
+git clone https://github.com/reinamercy/AutoOps.git
+cd AutoOps
+npm.cmd --prefix autoops_ai/dashboard ci
+```
+
+Then open two PowerShell terminals at the repository root:
 
 ```powershell
 # Terminal 1
