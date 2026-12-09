@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Selected evaluation approaches. Availability refers to the artifacts described by each study, rather than an independent reproduction in this work.}
+\label{tab:literature}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.18\textwidth}p{0.26\textwidth}p{0.26\textwidth}p{0.22\textwidth}}
+\toprule
+Study & Action or semantic assessment & Execution, recovery and safety & Cases and reuse \\
+\midrule
+RCACopilot~\cite{rcacopilot} & Incident diagnosis and root-cause category agreement & Evaluation centers on diagnosis; corrective execution is outside that task & Historical Microsoft incidents \\
+Ahmed \emph{et al.}~\cite{ahmedmitigation} & Lexical and semantic scores plus incident-owner review of recommended mitigation & Recommendation quality without a recovery oracle in the reported comparison & Production records with access restrictions \\
+BFCL~\cite{bfcl} & Function and argument correctness, including AST matching and abstention & Stateful tool-call tasks; oracle is task-specific & Public benchmark with curated and contributed prompts \\
+AIOpsLab / ITBench~\cite{aiopslab,itbench} & Task-specific targets and ground truths & Live environment and mitigation checks; signals vary by task & Published workload specifications and code \\
+STRATUS~\cite{stratus} & Agent action sequences evaluated by mitigation outcome & Transactional no-regression with health checks and undo assumptions & Uses published AIOpsLab and ITBench environments \\
+MicroRemed~\cite{microremed} & Generation of remediation playbooks from diagnosis reports & Executes plans and checks restoration of deployed workloads & Public benchmark and harness \\
+R2Act~\cite{r2act} & Separates diagnosis from annotated recovery-action validity and admissible target & Offline validity and live-replay check & Curated Kubernetes benchmark and replay protocol \\
+This work & Two action-name scores on the same plans, plus value and order checks & Shared fail-closed gate and two functional transaction probes & Project-authored SQLite fixtures with offline replay \\
+\bottomrule
+\end{tabular}
+\end{table*}

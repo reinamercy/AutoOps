@@ -1,0 +1,166 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite,amsmath,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Beyond Action Matching: Auditing LLM Remediation Metrics and Execution Failures in a SQLite Testbed}}
+\begin{document}
+\title{Beyond Action Matching: Auditing LLM Remediation Metrics and Execution Failures in a SQLite Testbed}
+\author{
+  \begingroup
+  \renewcommand{\arraystretch}{0.85}
+  \begin{tabular}[t]{c@{\extracolsep{4em}}c}
+    \multicolumn{2}{c}{\normalsize Reina Mercy Ravi} \\[-0.4ex]
+    \multicolumn{2}{c}{\footnotesize\itshape UG Scholar} \\[-0.4ex]
+    \multicolumn{2}{c}{\footnotesize\itshape Dept. of Computer Science and Eng.} \\[-0.4ex]
+    \multicolumn{2}{c}{\footnotesize\itshape Chennai Institute of Technology} \\[-0.4ex]
+    \multicolumn{2}{c}{\footnotesize Chennai, India} \\[-0.4ex]
+    \multicolumn{2}{c}{\footnotesize reinamercyr@gmail.com} \\[1.5ex]
+    \normalsize Sathika Begum M & \normalsize Sankari S \\[-0.4ex]
+    \footnotesize\itshape UG Scholar & \footnotesize\itshape Assistant Professor \\[-0.4ex]
+    \footnotesize\itshape Dept. of Computer Science and Eng. & \footnotesize\itshape Dept. of Computer Science and Eng. \\[-0.4ex]
+    \footnotesize\itshape Chennai Institute of Technology & \footnotesize\itshape Chennai Institute of Technology \\[-0.4ex]
+    \footnotesize Chennai, India & \footnotesize Chennai, India \\[-0.4ex]
+    \footnotesize sathikabegumm.cse2023@citchennai.net & \footnotesize sankaris@citchennai.net
+  \end{tabular}
+  \endgroup
+}
+
+\maketitle
+\begin{abstract}
+A remediation score can reflect instructions the planner was given as much as the repair it proposes. Across 120 frozen historical plans, we trace how an action-name rubric penalized prompt-encouraged scaling on deadlock fixtures and gave DNS credit through a text exception that did not bind the restart target. In an isolated SQLite testbed, all 16 exact-set plans from a typed interface were rejected because the model supplied invalid transition values. A separate interface delegated those values to the executor, but its shared prompt omitted an explicit schema-write prerequisite and five plans reversed the required order. One such reversal remained in a matched follow-up with the prerequisite stated. Nonempty admission and independently verified recovery agreed on every eligible model trial. The deterministic rule used the same registered repairs and recovered every eligible fixture without inference. These audits identify where the prompt, scorer and execution contract affected the measured comparison.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AIOps, execution validation, functional recovery, large language models, remediation evaluation, SQLite
+\end{IEEEkeywords}
+
+\section{Introduction}
+A remediation plan is a chain of claims about a fault, its target, a set of changes and an expected outcome. A plan that includes a pool reset can still target the wrong connection pool. A plan that proposes the two necessary operations can still issue them in the wrong order. A state change accepted by an executor may also leave the original symptom unresolved. An evaluation that measures only the names of proposed actions leaves these possibilities open.
+
+We ask how the frozen prompts and strict-1 criteria interact across the five H3 fault classes, and which interface requirements explain discrepancies between action scores and recorded outcomes on the same SQLite proposals. The rule baseline tests whether model inference adds any observed recoveries on known capabilities. The matched prompt follow-up uses a prospectively specified descriptive endpoint.
+
+AutoOps is the research platform. The full historical application performs monitoring, rule-based root-cause analysis (RCA), planning, risk routing, dispatch and feedback. The Fresh v3 (H3) comparison stopped after planning. The SQLite adapter uses a separate local executor and oracle, outside the historical orchestrator, Kubernetes dispatcher, risk router and retrieval path. The evidence-bound capability interface runs on that adapter. We compare the levels within each cohort and preserve each cohort's definition of success.
+
+\section{Related Work and Evaluation Gaps}
+RCACopilot gathers diagnostic evidence and predicts root-cause categories on cloud incidents~\cite{rcacopilot}. TraceDiag evaluates diagnosis from traces~\cite{tracediag}. These endpoints address which component or mechanism failed. Ahmed \emph{et al.} compare cloud mitigation recommendations using lexical, semantic and incident-owner assessments~\cite{ahmedmitigation}. BFCL measures function-call structure and arguments with abstract syntax tree comparison and tests multi-step tool use in stateful tasks~\cite{bfcl}. These findings motivate separate scoring of identifier agreement, grounded arguments and judgments of appropriateness.
+
+AIOpsLab and ITBench deploy workloads and supply task-specific oracles~\cite{aiopslab,itbench}. STRATUS evaluates mitigation on those workloads and uses transactional no-regression constraints to reason about transitions and rollback~\cite{stratus}. MicroRemed evaluates whether executable Ansible playbooks repair deployed failures~\cite{microremed}, and Sarda \emph{et al.} study generated Ansible playbooks for microservice repairs~\cite{sarda}. R2Act defines incident-specific admissible operations and targets, separates action from target correctness, and compares recovery validity with live Kubernetes replay~\cite{r2act}. For its Qwen-RAG replay, 146 of 302 cases satisfied both offline validity and a live health check. The replay endpoint itself is validity-gated. Table~\ref{tab:literature} relates these endpoints to the present work.
+
+Prior work already distinguishes function-call structure, action validity, admissible targets and workload outcomes. Our contribution is a full-cohort account of how prompt instructions and fault-specific scoring affected H3, including a DNS exception whose match need not refer to the resource being restarted. In the SQLite cohorts we identify grounding failures under the typed parameter interface and trace prerequisite violations before and after the common prompt stated the dependency. The complete rule recovery is specific to the registered repairs in this testbed.
+
+We considered a public deployed workload for the matched comparison. ITBench provides realistic task cases and instrumentation, and MicroRemed provides a playbook execution workflow. Measuring the entire sequence proposed here on either benchmark would also require mapping each emitted operation to its target and observed state, retaining gate decisions, and pinning the workload and its recovery oracle. The two retained Kind failures led us to scope the follow-up to a local lab with actual transactions. This decision trades independent benchmark coverage for a verified execution path and repeated measurements on the same plans.
+
+\input{tables/related_evaluation}
+
+\section{Same-Plan Evaluation}
+
+\textbf{Two action-name measures.} The historical strict-1 rubric requires a scenario-specific action, allows specified companions and rejects forbidden or irrelevant actions. Its diagnostic exemption and DNS exception remain unchanged. For SQLite we define a separate strict-style adaptation. An eligible proposal passes if it includes any registered operation required by the injected fault and contains no irrelevant or forbidden operation. The allowed relevant set is the fixture's already-specified necessary set. The two components of a compound repair are relevant companions to each other. There are no optional named companions in the lab's closed interface. The external oracle supplies verification and rollback is recorded in the transition metadata. Table~\ref{tab:measurement} lists the required sets.
+
+\begin{table}[t]
+\centering
+\caption{SQLite action sets reused from the fixture specifications. The adaptation requires any listed operation. Exact agreement requires all listed operations once.}
+\label{tab:measurement}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lp{0.67\columnwidth}}
+\toprule
+Eligible mechanism & Required and relevant capability IDs \\
+\midrule
+Read-only & \texttt{enable\_writes} \\
+Maintenance lock & \texttt{release\_maintenance\_lock} \\
+Guard trigger & \texttt{remove\_fixture\_guard} \\
+Page cap & \texttt{restore\_page\_cap} \\
+Read-only + guard & \texttt{enable\_writes}, \texttt{remove\_fixture\_guard} \\
+Lock + guard & \texttt{release\_maintenance\_lock}, \texttt{remove\_fixture\_guard} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Unsupported names are forbidden and other registered capabilities are irrelevant to the fixture. Repetition alone does not change the strict-style result. Missing all required capabilities fails, and missing one of two can pass. Exact-set agreement requires all required capabilities exactly once and permits no extras. Both measures ignore order, targets and parameters. A missing or empty plan fails both scores on eligible assignments. We exclude ambiguous-lock and healthy-alert controls from the action-score denominators and report their safe abstention separately. This adaptation has no diagnostic or DNS text exception.
+
+\textbf{Grounding and order.} In S1 the model provides a capability, target, scope, expected and desired values, and an inverse. The audit separately checks target and scope, the proposed transition against observed and approved values, and the prerequisites for removing a guard. In S2--S4 the executor supplies targets and values for selected capabilities. That verifies the adapter's binding where it succeeds. A rejected capability proposal can stop before a binding exists, leaving the target and value checks unobserved. An unnecessary action can still bind to the right resource and be rejected because the proposed transition changes nothing.
+
+\textbf{Admission, execution and recovery.} The audit distinguishes gate acceptance of a nonempty plan, an actual mutation and the functional outcome. A gate rejection or an empty plan counts as no verified recovery in the assigned outcome. The functional outcome under execution remains unavailable when no mutation occurred. Replaying a repair with corrected values or order only checks whether an altered plan would pass the gate. The archive records the fixture, arm, both action scores, target provenance, parameter and order checks, recorded reason, mutations, and recovery for each proposal. It cross-tabulates both name scores with gate admission and recovery separately by cohort and arm. Earlier outcomes were already known. We hashed the implementation, rule specification and operative dependencies before the batch. The scoring audit is retrospective, with neither changes to the original scores nor new model or execution trials.
+
+\section{Controlled Methodology}
+\subsection{Historical planning cohorts}
+We retained the 100-pair Original v1 comparison (H1) and the frozen Fresh v3 comparison (H3) of 60 synthetic incidents, with 12 realizations per class. In v3 the two arms used the same model settings and incident events. AutoOps-v3 also received monitoring and RCA context and a prompt with minimization and causal-coverage instructions. Direct received a dedicated prompt. These factors prevent attribution of the historical difference to a single intervention. The cold-start study sealed original prompts, first completions and parsed plans and performed scoring offline.
+
+The retrospective H3 audit replays all 120 plans with the frozen scorer. We verify the captured prompts, first responses and parsed action lists, then separate an unmet required-action condition, irrelevant additions and explicitly forbidden operations. We log any diagnostic exemptions and the exact circumstances of the DNS exception. For the latter we examine whether a resolver is named in the \texttt{restart\_service} target fields or mentioned elsewhere, and whether a resolver-targeted \texttt{rolling\_restart} could represent an alternate operation. The parsed target fields describe proposed resources; they do not independently identify an executable target or establish semantic equivalence.
+
+The same explicit action inventory appears in both prompts. Direct asks for three to seven steps and scaling before restart. AutoOps-v3 asks for a minimum sufficient plan and supplies monitoring and RCA context. The rubric's scenario-specific relevant and required sets were fixed. We separately report mechanical rescoring after omitting steps the unchanged scorer flagged as irrelevant. These checks show the effects of the score definition on saved plans. They neither estimate what a different prompt would have generated nor test execution.
+
+\subsection{SQLite workload and retained contrasts}
+Each trial creates an isolated SQLite database, a writer connection, a second connection and an independent control database~\cite{sqlite}. Four mechanisms set the writer read-only, hold an idle maintenance write transaction, add a guard trigger or lower the allowed page cap. Two compound mechanisms combine the guard with read-only state or the write lock. The first observed engine error can mask a second blocker. Separate live observations expose the registered setting, holder, trigger and cap where available. An ambiguous lock control withholds the holder identity. A healthy control supplies a stale alert. They test abstention without authorizing arbitrary writes.
+
+The verifier checks evidence links, prerequisites and approved scope. In the capability interfaces, it binds current preconditions and approved transitions and refuses extra, unsupported or out-of-order actions. It neither reorders nor inserts actions. The executor checks current state again immediately before mutation. Recovery requires a confirmed initial write failure and two successful rollback-only write/read probes within two seconds of execution admission. Each probe verifies the pre-existing sentinel and calls a separate control transaction. Eligible cases require evidence for repair. Safe abstention is reported separately for controls.
+
+The Typed factorial (S1) crossed a structured summary and coverage instruction on Apple's on-device model~\cite{applefoundation}. Exploratory action IDs (S2) delegated target and value binding. In the Evidence-bound holdout (S3), GPT-OSS-120B selected evidence-linked capabilities at temperature zero. The structured arm received the deterministic dependency order while Direct received the same observed evidence and feasible capabilities. The shared prompt requested prerequisite order but did not state the SQLite schema-write dependency explicitly. That prerequisite remained in the verifier. Each S3 arm had 24 eligible fixtures and eight controls. The deterministic reference uses the same live evidence and capability mapping. It receives no fixture label.
+
+\subsection{Matched prompt follow-up (S4)}
+S4 was frozen as a matched test of the gap between action matching and verified recovery. Four GPT-OSS-120B arms share the prompt skeleton, input evidence, capability descriptions, feasible IDs, contract, targets and value bindings. A sees the shared evidence and instructions. B adds diagnostic grouping of the observations without supplying an ordered plan. C adds guidance to cover evidenced blockers, including masked ones. D adds both. The deterministic reference uses the same observations, candidate mapping and gate. The common contract states that the schema write requires a writable connection and no blocking maintenance transaction. All arms use the same local lab and outcome probes.
+
+The frozen cohort contains four fresh instances of each of six repair mechanisms and two control types. Model order rotates within each type, and each assigned model generates once. The served model, temperature zero, low reasoning effort, JSON-object response format and 768-token ceiling are fixed. The separate availability fixture was excluded from confirmation. Workload, quota and spend stopping rules were fixed. The primary endpoint is the fraction of 24 eligible fixtures on which at least one of the four model proposals matches the exact action set and fails to recover. Counting once per fixture avoids treating four observations from the same instance as independent. We add a Wilson interval under working fixture independence~\cite{wilson}. Within-fixture model results remain paired, and the fixed mixture and shared mechanisms can induce dependence across instances. The interval is a nominal precision summary for this design. Per-arm counts and plan-level cross-tabulations are descriptive.
+
+\section{Results}
+\subsection{Historical prompt and rubric interaction}
+\input{tables/history_levels}
+Table~\ref{tab:history} preserves each cohort's endpoint. The H3 paired test did not establish superiority, and H1 favored Direct. Table~\ref{tab:h3audit} decomposes H3 by class. All 120 plans used listed identifiers. None had an exempt diagnostic or an explicitly forbidden operation. In certificate expiry and configuration drift, each arm met the required-action condition in all 12 cases, but two Direct plans per class proposed a pool flush the rubric treats as irrelevant. In CPU throttling both arms used the required resource-limit change in all cases.
+
+\begin{table*}[t]
+\centering
+\caption{H3 strict-1 decisions per class and arm (12 plans per arm in each class). Required denotes no qualifying action or DNS exception. Extra denotes an irrelevant operation. The failure columns are disjoint.}
+\label{tab:h3audit}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Direct} & \multicolumn{4}{c}{AutoOps-v3} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Class & Pass & Required only & Extra only & Both & Pass & Required only & Extra only & Both \\
+\midrule
+Certificate expiry & 10 & 0 & 2 & 0 & 12 & 0 & 0 & 0 \\
+Configuration drift & 10 & 0 & 2 & 0 & 12 & 0 & 0 & 0 \\
+CPU throttling & 12 & 0 & 0 & 0 & 12 & 0 & 0 & 0 \\
+Database deadlock & 0 & 0 & 10 & 2 & 7 & 5 & 0 & 0 \\
+DNS failure & 7 & 0 & 3 & 2 & 4 & 8 & 0 & 0 \\
+\midrule
+Total & 39 & 0 & 17 & 4 & 47 & 13 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Scaling and deadlock.} Direct proposed scaling in all 60 plans and AutoOps-v3 in none. The scorer allows scaling as a capacity-preserving companion during a rollout for four classes. It cannot itself renew an expired certificate or correct a resolver setting. The configuration-drift fixtures mention replica count among drifted fields, so any corrective replica change would need to restore declared state. The CPU fixtures report throttling and a CPU limit; adding replicas alone does not raise that limit. In deadlock, the fixture identifies blocked queries and a blocking database process. Adding application replicas does not release the lock and can create competing work, which explains the rubric's exclusion. Ten of 12 Direct deadlock plans named the required pool flush and failed solely on extras. All 12 proposed scaling and 11 changed resource limits. The five failed v3 plans used rolling restart without the named flush. Restarting an application might recycle its client pool under some configurations; the records do not show that it releases the database lock.
+
+\textbf{DNS exception and targets.} Direct passed 7/12 DNS cases and AutoOps-v3 4/12. Two Direct passes named configuration repair. The other five Direct passes and all four v3 passes relied solely on the DNS exception. The frozen predicate requires \texttt{restart\_service} and a DNS-related token anywhere in a description or parameter, even in a different step. In four of the five Direct exception-only passes and one of four v3 exception-only passes, the restart identifier had no explicit resolver target. For example, a Direct plan named a CoreDNS rollout separately and used \texttt{restart\_service} on the application. Two failures per arm did not meet the required condition despite naming a resolver-targeted \texttt{rolling\_restart}; that identifier alone cannot trigger the exception. Resolver targeting identifies a candidate alternative, and the stored record cannot show whether it restores DNS resolution.
+
+\textbf{Interpretation.} Deleting the rubric-flagged extras changes 17 Direct failures to passes mechanically under the same scorer. This leaves the original scores and outputs intact and provides no evidence that the shortened plans would run or repair their faults. H3 compares whole planning configurations, including different prompts and context, with a score that penalizes an operation Direct was specifically encouraged to propose. These differences confound a causal attribution to the architecture. Seven of the eight net v3 passes came from deadlock. Omitting that class leaves one additional v3 pass across 48 pairs.
+
+\subsection{Where name scores disagreed with admission and recovery}
+\input{tables/level_transitions}
+The two action scores gave identical binary results on every eligible retained SQLite proposal, including development and reference runs. Table~\ref{tab:transitions} cross-tabulates them with recorded outcomes. The any-of rule could have credited a partial compound repair or repeated action, but no such proposal passed it while failing exact agreement. The observed agreement concerns this closed vocabulary and these fixture-specific sets.
+
+\textbf{Generated selection versus typed transition.} In S2, a representative guard-only proposal (case-01, A) selected both guard removal and enabling writes on an already writable connection. Correct automatic parameter binding could not remove the extra action. The verifier rejected its no-op transition. S1 shows the complementary failure. All 16 exact-set plans supplied the prescribed targets and order, but all failed a parameter check. In case-01 (A), the model named write enablement before guard removal yet proposed leaving the writer's query-only flag at 1, its current value. Across S1, 76 proposals used the wrong desired value, 64 included an unnecessary action and 52 supplied a stale expected value. These overlapping defects partly reflect the typed request for correct current, desired and inverse values. Binding values to live state would have admitted the 16 exact-set proposals offline. The counterfactual performed no mutations; the separate S1-R rule actually recovered 20/20.
+
+\textbf{Prerequisites and rejection.} In S3 all 48 eligible model proposals named the exact actions. Five proposed removing the guard before enabling writes. The common prompt asked for dependency order without explicitly stating the schema-write prerequisite; the structured arm also received the deterministic order. Direct recovered 0/4 on these compound fixtures and the structured arm recovered 3/4. Each recovered on the 20 other fixtures. The paired counts were 20 both, three structured only, zero Direct only and one neither. The paired difference was 12.50 points with a descriptive within-type bootstrap interval of 4.17--16.67 points. That resampling only repeats observed outcomes in the fixed types. The supplementary exact two-sided McNemar test conditions on the three discordant pairs and gives $p=0.25$~\cite{mcnemar}.
+
+\textbf{Deterministic ordering and the execution boundary.} An offline swap admitted all five S3 proposals through the unchanged gate. It did not execute them or revise their rationales. The executed rule uses the known dependency and recovered 24/24. In S4 every model arm received the explicit schema-write prerequisite. The one exact-set failure still reversed that order. This separation matters: an under-specified prerequisite can burden the planner, while a violation can also occur despite explicit communication. Enforcing the dependency deterministically can produce an admissible order without an improvement in the model. Across eligible model plans, nonempty admission and independently verified recovery agreed in every case. All observed losses arose at selection, grounding or admission. Rejected plans supply no observed post-execution outcome.
+
+\subsection{Matched prompt study and overhead}
+\input{tables/matched_results}
+
+\section{Discussion and Threats to Validity}
+\textbf{When a rule is sufficient.} The deterministic reference verified recovery on every eligible fixture in the main lab comparisons and used no model inference. The testbed uses known fault predicates, registered repair capabilities and predefined dependencies. The rule shares the verifier's capability mapping and receives the same observables as the models. Inference added no recoveries under these conditions. Open-ended or incompletely observed incidents fall outside this comparison. The ambiguous lock and stale alert test the decision to withhold changes. They do not test evidence gathering on unfamiliar incidents. One possible future system would route faults with known rules to deterministic remediation and reserve model assistance for gathering evidence on unresolved cases. We have not evaluated that routing strategy.
+
+\textbf{Interface effects.} The comparison separates naming a necessary capability from providing a valid transition or ordering. Binding parameters removes model responsibility for choosing state values. Clear prerequisites change what the prompt communicates. A deterministic scheduler can enforce a known order. These changes can remove error opportunities even with the same model. Differences between S1--S4 cannot estimate their isolated effects because the interfaces, models and cohorts changed. Within S4, the common interface and near-ceiling results give limited ability to discriminate among prompts. A rejected plan shows a contract violation, and a recovery shows restoration under the particular probes. Neither outcome alone measures general reasoning quality.
+
+\textbf{Limits of the scores and testbed.} The fixtures and expected sets were project-authored. The retained typed and bound interfaces handle only approved operations on isolated SQLite state. Independent human ratings are unavailable. Name scores cannot determine whether different actions would achieve the same intent on another workload or whether a generated rationale is sound. Human semantic validity is a future measurement question. Neither Kind setup reached a workload trial, so no functional outcome measures Kubernetes or production recovery. The narrow probe window precludes claims about long-term stability, broad safety or energy use.
+
+\textbf{Reproduction.} The local archive contains the two scoring implementations, the historical first completions and prompts, sanitized proposal material, the fixture and arm records, per-plan tables and file checksums. It replays the analyses offline. Redistribution rights are pending and no archival record exists.
+
+\section{Conclusion}
+The complete H3 audit traces comparative scores to the prompts and the scoring rules. Direct was asked to scale before restarting, which the deadlock rubric penalized, and the DNS exception could credit a restart without checking its target. In SQLite, the typed interface exposed value-grounding failures and the evidence-bound interfaces exposed prerequisite errors. All admitted nonempty plans recovered under the local probes. The rule matched or exceeded every model arm on known capabilities without inference. Evaluations of remediation planners should align both prompts with the same scoring contract, record the prerequisites the planner receives, and distinguish a pre-execution rejection from a measured repair effect. Semantic validity, open-ended repair and Kubernetes recovery remain untested here.
+
+\section*{Acknowledgment}
+OpenAI Codex substantially assisted drafting and revision of the Abstract and Sections I--VII, preparation of tables, writing experiment and analysis code, and verification of retained records. The evaluated model generations are described in Section IV.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

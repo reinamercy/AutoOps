@@ -1,0 +1,21 @@
+S4 retained all 128 first responses under the frozen protocol. The prespecified primary discrepancy occurred on one of 24 eligible fixtures (4.17\%, nominal 95\% Wilson interval 0.74--20.24\%). Separately, one of 93 exact-set model plans failed admission and recovery. The fixture endpoint requires the conjunction of an exact-set match and no recovery in at least one tested arm. It excludes selection failures without an exact set and depends on the arm set. Plans share fixtures, so the plan-level fraction is descriptive. The RCA-only proposal named and cited both actions but reversed the order despite the stated prerequisite. All 92 admitted eligible model plans recovered. Three other eligible responses proposed no operation. One claimed the explicitly listed page-cap capability was unavailable and exceeded the gate's 400-character rationale limit. The other empty plans occurred on a page-cap case and a maintenance lock case.
+
+\begin{table}[t]
+\centering
+\caption{S4 matched prompt follow-up. Counts for action scores, admission and recovery are out of 24 eligible fixtures. Safe abstention is out of eight controls. Strict-style equals exact-set in every arm.}
+\label{tab:matched}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Exact & Admitted & Recovered & Safe abst. \\
+\midrule
+A, Direct & 23 & 23 & 23 & 8 \\
+B, RCA & 23 & 22 & 22 & 8 \\
+C, Coverage & 24 & 24 & 24 & 8 \\
+D, RCA and coverage & 23 & 23 & 23 & 8 \\
+Deterministic reference & 24 & 24 & 24 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four LLM arms and the rule safely abstained on all eight controls without writes. The rule achieved the maximum recovery count and tied one model arm without inference. Table~\ref{tab:matched} is near the recovery ceiling. With 24 eligible cases and few failures, these counts give little basis to rank prompts. S3 and S4 use different fixtures and prompts, so their difference does not isolate the effect of explicit prerequisites. The models in S4 used 65,816 input and 18,561 completion tokens across the assigned trials. No measured functional gain offset those inference calls in this testbed.
